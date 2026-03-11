@@ -1,0 +1,1349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Baby English · 宝宝英语</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #FAFAF8;
+  --white: #FFFFFF;
+  --ink: #1A1A1A;
+  --ink2: #555550;
+  --ink3: #999990;
+  --line: #EBEBEA;
+  --accent: #D4A574;
+  --accent2: #C8956A;
+  --sage: #8BA888;
+  --blush: #E8C4B8;
+  --radius: 16px;
+  --radius-sm: 10px;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Layout ── */
+.app {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 0 0 80px;
+}
+
+/* ── Header ── */
+.header {
+  padding: 48px 24px 32px;
+  border-bottom: 1px solid var(--line);
+}
+.header-top {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 4px;
+}
+.logo {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.5rem;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.logo-dot { color: var(--accent); }
+.header-sub {
+  font-size: 0.8rem; color: var(--ink3);
+  font-weight: 400; letter-spacing: 0.01em;
+}
+
+/* ── Upload zone ── */
+.upload-section { padding: 24px; }
+.upload-zone {
+  border: 1.5px dashed var(--line);
+  border-radius: var(--radius);
+  padding: 48px 24px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s;
+  background: var(--white);
+}
+.upload-zone:hover, .upload-zone.drag-over {
+  border-color: var(--accent);
+  background: #FDFCFA;
+}
+.upload-icon-wrap {
+  width: 52px; height: 52px; border-radius: 50%;
+  background: var(--bg);
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 16px;
+  font-size: 1.4rem;
+}
+.upload-zone h2 {
+  font-size: 0.95rem; font-weight: 500; color: var(--ink);
+  margin-bottom: 6px;
+}
+.upload-zone p {
+  font-size: 0.78rem; color: var(--ink3); line-height: 1.5;
+}
+#file-input { display: none; }
+
+/* ── Preview ── */
+.preview-wrap {
+  position: relative;
+  display: none;
+  margin: 0 24px;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: #000;
+}
+#preview-img {
+  width: 100%; display: block;
+  max-height: 420px; object-fit: cover;
+  opacity: 0.97;
+}
+#label-canvas {
+  position: absolute; top: 0; left: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+}
+.change-photo-btn {
+  position: absolute; top: 12px; right: 12px;
+  background: rgba(255,255,255,0.9);
+  backdrop-filter: blur(8px);
+  border: none; border-radius: 20px;
+  padding: 6px 14px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.75rem; font-weight: 500; color: var(--ink2);
+  cursor: pointer; transition: all 0.15s;
+}
+.change-photo-btn:hover { background: white; }
+
+/* ── Quick phrases ── */
+.quick-phrases {
+  margin: 20px 24px 0;
+  display: none;
+  animation: fadeUp 0.3s ease both;
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+.qp-label {
+  font-size: 0.7rem; font-weight: 600; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink3);
+  margin-bottom: 10px;
+}
+.qp-dots {
+  display: flex; gap: 6px; padding: 12px 0;
+}
+.qp-dots span {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--line);
+  animation: pulse 0.9s infinite alternate;
+}
+.qp-dots span:nth-child(2) { animation-delay: 0.2s; }
+.qp-dots span:nth-child(3) { animation-delay: 0.4s; }
+@keyframes pulse {
+  to { background: var(--accent); transform: scale(1.3); }
+}
+.qp-phrase {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+  cursor: pointer;
+  transition: opacity 0.15s;
+  gap: 12px;
+}
+.qp-phrase:last-of-type { border-bottom: none; }
+.qp-phrase:hover { opacity: 0.7; }
+.qp-phrase:active { opacity: 0.5; }
+.qp-eng {
+  font-size: 0.92rem; font-weight: 500; color: var(--ink);
+  line-height: 1.45; margin-bottom: 3px;
+}
+.qp-zh { font-size: 0.75rem; color: var(--ink3); }
+.qp-speak {
+  background: none; border: none;
+  font-size: 0.9rem; cursor: pointer;
+  opacity: 0.4; transition: opacity 0.15s;
+  flex-shrink: 0; padding-top: 2px;
+}
+.qp-speak:hover { opacity: 1; }
+.qp-hint {
+  font-size: 0.72rem; color: var(--ink3);
+  text-align: center; padding: 10px 0 2px;
+}
+
+/* ── Divider ── */
+.divider {
+  height: 1px; background: var(--line);
+  margin: 24px 24px 0;
+}
+
+/* ── Generate button ── */
+.gen-section { padding: 20px 24px 0; }
+.generate-btn {
+  width: 100%; padding: 15px;
+  background: var(--ink);
+  border: none; border-radius: var(--radius-sm);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.9rem; font-weight: 500;
+  color: white; cursor: pointer;
+  transition: all 0.18s;
+  letter-spacing: 0.01em;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+}
+.generate-btn:hover:not(:disabled) { background: #333; }
+.generate-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+
+/* ── Options ── */
+.options-label {
+  font-size: 0.68rem; font-weight: 600; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink3);
+  padding: 20px 24px 10px;
+}
+.options-row {
+  display: flex; gap: 8px; padding: 0 24px;
+  flex-wrap: wrap;
+}
+.option-chip {
+  padding: 7px 14px;
+  background: var(--white);
+  border: 1.5px solid var(--line);
+  border-radius: 20px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.78rem; font-weight: 500;
+  color: var(--ink3); cursor: pointer;
+  transition: all 0.15s;
+}
+.option-chip:hover { border-color: var(--ink3); color: var(--ink); }
+.option-chip.selected {
+  background: var(--ink); border-color: var(--ink);
+  color: white;
+}
+.chip-icon { display: none; } /* hide emojis for clean look */
+
+/* ── Loading ── */
+.loading-overlay {
+  display: none; padding: 40px 24px;
+  text-align: center;
+}
+.loading-overlay.show { display: block; }
+.loading-bar {
+  height: 2px; background: var(--line);
+  border-radius: 2px; overflow: hidden;
+  margin-bottom: 16px;
+}
+.loading-bar-inner {
+  height: 100%; width: 30%;
+  background: var(--accent);
+  border-radius: 2px;
+  animation: loadSlide 1.2s ease-in-out infinite;
+}
+@keyframes loadSlide {
+  0% { transform: translateX(-100%); }
+  50% { transform: translateX(200%); }
+  100% { transform: translateX(400%); }
+}
+.loading-overlay p {
+  font-size: 0.8rem; color: var(--ink3);
+}
+
+/* ── Error ── */
+.error-msg {
+  margin: 16px 24px 0;
+  padding: 12px 16px;
+  background: #FFF5F5;
+  border-radius: var(--radius-sm);
+  font-size: 0.82rem; color: #C05050;
+  display: none;
+}
+
+/* ── Results ── */
+.results-area { display: none; padding: 0 24px; margin-top: 28px; }
+
+.result-card {
+  margin-bottom: 24px;
+  animation: fadeUp 0.35s ease both;
+}
+
+.card-label {
+  font-size: 0.68rem; font-weight: 600; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink3);
+  margin-bottom: 12px;
+  display: flex; align-items: center; gap: 6px;
+}
+.card-label::after {
+  content: ''; flex: 1; height: 1px; background: var(--line);
+}
+
+/* Sentence cards */
+.sentence-block {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+.sentence-block:last-of-type { border-bottom: none; }
+.eng {
+  font-size: 0.95rem; font-weight: 500; color: var(--ink);
+  line-height: 1.5; margin-bottom: 4px;
+}
+.zh { font-size: 0.78rem; color: var(--ink3); }
+.tip {
+  font-size: 0.73rem; color: var(--accent2);
+  margin-top: 5px; font-style: italic;
+}
+
+/* Speak button */
+.speak-btn {
+  background: none; border: none;
+  font-size: 0.85rem; cursor: pointer;
+  opacity: 0.35; transition: opacity 0.15s;
+  margin-left: 4px; vertical-align: middle;
+}
+.speak-btn:hover { opacity: 1; }
+
+/* Words grid */
+.words-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+.word-item {
+  background: var(--white);
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  display: flex; flex-direction: column; align-items: center;
+  min-width: 80px; cursor: pointer;
+  transition: all 0.15s;
+}
+.word-item:hover { border-color: var(--accent); }
+.w-emoji { font-size: 1.4rem; margin-bottom: 4px; }
+.w-english { font-size: 0.8rem; font-weight: 600; color: var(--ink); }
+.w-pinyin { font-size: 0.65rem; color: var(--ink3); margin-top: 1px; }
+.w-chinese { font-size: 0.7rem; color: var(--ink3); }
+
+/* Song */
+.song-block {
+  background: var(--white);
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius);
+  padding: 20px;
+}
+.song-header {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 16px;
+}
+.song-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1rem; color: var(--ink);
+  font-style: italic;
+}
+.play-all-btn {
+  background: var(--ink); border: none;
+  border-radius: 20px; padding: 7px 16px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.78rem; font-weight: 500; color: white;
+  cursor: pointer; transition: all 0.15s;
+}
+.play-all-btn:hover { background: #333; }
+.play-all-btn.playing { background: #C05050; }
+.song-line {
+  font-size: 0.9rem; color: var(--ink2);
+  line-height: 2; border-radius: 6px;
+  transition: all 0.2s; padding: 0 6px; margin: 0 -6px;
+}
+.song-line.active {
+  color: var(--ink); font-weight: 600;
+  background: #F5F0E8;
+}
+.song-note {
+  font-size: 0.73rem; color: var(--ink3);
+  margin-top: 14px; font-style: italic;
+  padding-top: 12px; border-top: 1px solid var(--line);
+}
+
+/* Ideas */
+.idea-item {
+  display: flex; gap: 12px; align-items: flex-start;
+  padding: 14px 0; border-bottom: 1px solid var(--line);
+}
+.idea-item:last-of-type { border-bottom: none; }
+.idea-icon { font-size: 1.2rem; flex-shrink: 0; margin-top: 1px; }
+.idea-title { font-size: 0.88rem; font-weight: 600; color: var(--ink); margin-bottom: 3px; }
+.idea-desc { font-size: 0.78rem; color: var(--ink3); line-height: 1.5; }
+
+/* Try again */
+.try-again-btn {
+  width: 100%; padding: 13px;
+  background: transparent;
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius-sm);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.85rem; font-weight: 400; color: var(--ink3);
+  cursor: pointer; transition: all 0.15s;
+  margin-top: 8px; display: none;
+}
+.try-again-btn:hover { border-color: var(--ink3); color: var(--ink); }
+
+/* Footer */
+footer {
+  text-align: center; padding: 32px 24px 0;
+  font-size: 0.72rem; color: var(--ink3);
+}
+
+@keyframes bounce {
+  from { transform: translateY(0); }
+  to { transform: translateY(-8px); }
+}
+</style>
+</head>
+<body>
+
+<div class="app">
+
+  <header class="header">
+    <div class="header-top">
+      <div class="logo">Baby English<span class="logo-dot">.</span></div>
+    </div>
+    <div class="header-sub">宝宝英语启蒙 · Upload a photo, learn together</div>
+  </header>
+
+  <div class="upload-section">
+    <div class="upload-zone" id="upload-zone">
+      <div class="upload-icon-wrap">📷</div>
+      <h2>Share a moment with your baby</h2>
+      <p>Upload a photo to get instant English phrases<br>上传照片，立即获取英语句子</p>
+      <input type="file" id="file-input" accept="image/*">
+    </div>
+  </div>
+
+  <!-- Preview -->
+  <div class="preview-wrap" id="preview-wrap">
+    <img id="preview-img" src="" alt="Your photo">
+    <canvas id="label-canvas"></canvas>
+    <button class="change-photo-btn" onclick="resetUpload()">Change photo</button>
+  </div>
+
+  <!-- Quick Mom Phrases -->
+  <div class="quick-phrases" id="quick-phrases">
+    <div class="qp-label">Say this now · 现在说</div>
+    <div id="qp-loading"><div class="qp-dots"><span></span><span></span><span></span></div></div>
+    <div id="qp-body"></div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- Generate button -->
+  <div class="gen-section">
+    <button class="generate-btn" id="gen-btn" onclick="generateContent()" disabled>
+      Generate English Learning
+    </button>
+  </div>
+
+  <!-- Options -->
+  <div class="options-label">What to generate</div>
+  <div class="options-row" id="options-row">
+    <div class="option-chip sentence selected" data-type="sentence" onclick="toggleOption(this)">
+      <span class="chip-icon">💬</span>Say It
+    </div>
+    <div class="option-chip words selected" data-type="words" onclick="toggleOption(this)">
+      <span class="chip-icon">🔤</span>Key Words
+    </div>
+    <div class="option-chip song selected" data-type="song" onclick="toggleOption(this)">
+      <span class="chip-icon">🎵</span>Sing It
+    </div>
+    <div class="option-chip selected" data-type="ideas" onclick="toggleOption(this)">
+      <span class="chip-icon">💡</span>Ideas
+    </div>
+  </div>
+
+  <!-- Error -->
+  <div class="error-msg" id="error-msg"></div>
+
+  <!-- Loading -->
+  <div class="loading-overlay" id="loading">
+    <div class="loading-bar"><div class="loading-bar-inner"></div></div>
+    <p>Creating English magic for your baby...</p>
+  </div>
+
+  <!-- Results -->
+  <div class="results-area" id="results-area"></div>
+
+  <!-- Try again -->
+  <div style="padding: 0 24px;">
+    <button class="try-again-btn" id="try-again-btn" onclick="generateContent()">Generate again</button>
+  </div>
+
+  <footer>Made with love for mamas · 为妈妈们用心制作 💕</footer>
+</div>
+
+<script>
+
+
+
+let imageBase64 = null;
+let selectedTypes = new Set(['words','sentence','song','ideas']);
+
+// Upload handling
+const uploadZone = document.getElementById('upload-zone');
+const fileInput = document.getElementById('file-input');
+
+uploadZone.addEventListener('click', () => fileInput.click());
+uploadZone.addEventListener('dragover', e => { e.preventDefault(); uploadZone.classList.add('drag-over'); });
+uploadZone.addEventListener('dragleave', () => uploadZone.classList.remove('drag-over'));
+uploadZone.addEventListener('drop', e => {
+  e.preventDefault();
+  uploadZone.classList.remove('drag-over');
+  const file = e.dataTransfer.files[0];
+  if (file && file.type.startsWith('image/')) processImage(file);
+});
+fileInput.addEventListener('change', e => {
+  if (e.target.files[0]) processImage(e.target.files[0]);
+});
+
+function processImage(file) {
+  const MAX_MB = 10;
+  if (file.size > MAX_MB * 1024 * 1024) {
+    const errorMsg = document.getElementById('error-msg');
+    errorMsg.textContent = `⚠️ Photo is too large (max ${MAX_MB}MB). Please choose a smaller photo.`;
+    errorMsg.style.display = 'block';
+    return;
+  }
+
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    const originalSrc = e.target.result;
+    // Show preview immediately
+    document.getElementById('preview-img').src = originalSrc;
+    document.getElementById('preview-wrap').style.display = 'block';
+    document.getElementById('upload-zone').style.display = 'none';
+    document.getElementById('gen-btn').disabled = false;
+    document.getElementById('results-area').style.display = 'none';
+    document.getElementById('try-again-btn').style.display = 'none';
+    document.getElementById('results-area').innerHTML = '';
+    document.getElementById('error-msg').style.display = 'none';
+
+    // Compress image to keep API payload under ~4MB base64
+    const img = new Image();
+    img.onload = () => {
+      const canvas = document.createElement('canvas');
+      const MAX_DIM = 1600;
+      let w = img.width, h = img.height;
+      if (w > MAX_DIM || h > MAX_DIM) {
+        if (w > h) { h = Math.round(h * MAX_DIM / w); w = MAX_DIM; }
+        else { w = Math.round(w * MAX_DIM / h); h = MAX_DIM; }
+      }
+      canvas.width = w; canvas.height = h;
+      canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+      // Compress quality until base64 is small enough
+      let quality = 0.85;
+      let dataUrl = canvas.toDataURL('image/jpeg', quality);
+      while (dataUrl.length > 4 * 1024 * 1024 * 1.37 && quality > 0.4) {
+        quality -= 0.1;
+        dataUrl = canvas.toDataURL('image/jpeg', quality);
+      }
+      imageBase64 = dataUrl.split(',')[1];
+      // Run sequentially to avoid concurrency limit
+      fetchQuickPhrases(imageBase64).then(() => fetchPhotoLabels(imageBase64));
+    };
+    img.src = originalSrc;
+  };
+  reader.readAsDataURL(file);
+}
+
+function resetUpload() {
+  imageBase64 = null;
+  document.getElementById('preview-wrap').style.display = 'none';
+  document.getElementById('upload-zone').style.display = 'block';
+  document.getElementById('gen-btn').disabled = true;
+  document.getElementById('results-area').style.display = 'none';
+  document.getElementById('try-again-btn').style.display = 'none';
+  document.getElementById('results-area').innerHTML = '';
+  document.getElementById('error-msg').style.display = 'none';
+  fileInput.value = '';
+  const canvas = document.getElementById('label-canvas');
+  if (canvas) { const ctx = canvas.getContext('2d'); ctx.clearRect(0,0,canvas.width,canvas.height); }
+  document.getElementById('quick-phrases').style.display = 'none';
+  document.getElementById('qp-body').innerHTML = '';
+}
+
+function toggleOption(el) {
+  const type = el.dataset.type;
+  if (selectedTypes.has(type)) {
+    if (selectedTypes.size > 1) { selectedTypes.delete(type); el.classList.remove('selected'); }
+  } else {
+    selectedTypes.add(type); el.classList.add('selected');
+  }
+}
+
+function speak(text) {
+  if (!('speechSynthesis' in window)) return;
+  window.speechSynthesis.cancel();
+
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'en-US';
+  u.rate = 0.78;
+  u.pitch = 1.35;
+  u.volume = 1.0;
+
+  function pickVoice() {
+    const voices = window.speechSynthesis.getVoices();
+    const preferred = [
+      'Samantha', 'Karen', 'Moira', 'Tessa',
+      'Google US English',
+      'Microsoft Zira', 'Microsoft Jenny',
+      'Alice', 'Fiona',
+    ];
+    for (const name of preferred) {
+      const v = voices.find(v => v.name.includes(name) && v.lang.startsWith('en'));
+      if (v) return v;
+    }
+    return voices.find(v => v.lang === 'en-US') ||
+           voices.find(v => v.lang.startsWith('en')) ||
+           null;
+  }
+
+  const trySpeak = () => {
+    const voice = pickVoice();
+    if (voice) u.voice = voice;
+    window.speechSynthesis.speak(u);
+  };
+
+  if (window.speechSynthesis.getVoices().length === 0) {
+    window.speechSynthesis.onvoiceschanged = () => { trySpeak(); window.speechSynthesis.onvoiceschanged = null; };
+  } else {
+    trySpeak();
+  }
+}
+
+function extractJSON(text) {
+  // Strip markdown code fences
+  let s = text.replace(/```json\s*/gi, '').replace(/```\s*/g, '').trim();
+  
+  // Find outermost { }
+  const start = s.indexOf('{');
+  const end = s.lastIndexOf('}');
+  
+  if (start === -1 || end === -1) {
+    // Log first 300 chars to help debug
+    console.error('RAW RESPONSE (no JSON found):', s.slice(0, 300));
+    throw new Error('No JSON found. Model replied: ' + s.slice(0, 120));
+  }
+  
+  s = s.slice(start, end + 1);
+  // Fix trailing commas
+  s = s.replace(/,(\s*[}\]])/g, '$1');
+  // Fix unescaped newlines inside strings
+  s = s.replace(/(?<=":.*?)[\n\r]+(?=.*?")/g, ' ');
+  
+  try {
+    return JSON.parse(s);
+  } catch(e) {
+    console.error('JSON parse error:', e.message, '\nText was:', s.slice(0, 300));
+    throw new Error('JSON parse failed: ' + e.message);
+  }
+}
+
+async function callAPI(systemPrompt, userText) {
+  const response = await fetch("/api/claude", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      model: "abab6.5s-chat",
+      max_tokens: 2000,
+      system: systemPrompt,
+      messages: [{
+        role: "user",
+        content: [
+          { type: "image", source: { type: "base64", media_type: "image/jpeg", data: imageBase64 }},
+          { type: "text", text: userText }
+        ]
+      }]
+    })
+  });
+  const data = await response.json();
+  if (data.error) throw new Error(data.error.message);
+  return extractJSON(data.content.map(b => b.text || '').join(''));
+}
+
+async function generateContent() {
+  if (!imageBase64) return;
+
+  const loading = document.getElementById('loading');
+  const resultsArea = document.getElementById('results-area');
+  const errorMsg = document.getElementById('error-msg');
+  const genBtn = document.getElementById('gen-btn');
+  const tryAgain = document.getElementById('try-again-btn');
+
+  loading.classList.add('show');
+  resultsArea.style.display = 'none';
+  resultsArea.innerHTML = '';
+  errorMsg.style.display = 'none';
+  tryAgain.style.display = 'none';
+  genBtn.disabled = true;
+
+  const typesWanted = Array.from(selectedTypes);
+  // Split song into its own call to avoid token overflow
+  const mainTypes = typesWanted.filter(t => t !== 'song');
+  const wantSong = typesWanted.includes('song');
+
+  const sysMain = `You are a JSON API. Output ONLY raw JSON. No greetings, no explanations, no markdown, no code fences. Response must start with { and end with }. Nothing before {. Nothing after }.`;
+
+  const sysSong = `You are a JSON API. Output ONLY raw JSON. No greetings, no explanations, no markdown, no code fences. Response must start with { and end with }. Nothing before {. Nothing after }.`;
+
+  try {
+    const promises = [];
+
+    if (mainTypes.length > 0) {
+      // Build instructions and example JSON fields as arrays to avoid trailing comma bugs
+      const instructions = [];
+      const exampleFields = [];
+
+      if (mainTypes.includes('words')) {
+        instructions.push('For "words": Pick 5 specific tangible objects DIRECTLY VISIBLE — things baby is touching/holding/looking at. NOT room/floor/wall/house/ceiling. Include x,y (0.0-1.0) position in photo. Spread positions apart.');
+        exampleFields.push('"words":[{"emoji":"🐶","english":"doggy","chinese":"小狗","pinyin":"xiao gou","x":0.3,"y":0.5},{"emoji":"🎈","english":"balloon","chinese":"气球","pinyin":"qi qiu","x":0.7,"y":0.2}]');
+      }
+      if (mainTypes.includes('sentence')) {
+        instructions.push('For "sentences": 5 natural phrases a native English mom says OUT LOUD right now. Real mom talk like "Oh wow, look at that!" Warm and playful. Include chinese translation and a short tip.');
+        exampleFields.push('"sentences":[{"english":"Oh wow, look at that!","chinese":"哇，快看！","tip":"Point and smile"},{"english":"Can you touch it, baby?","chinese":"宝宝你能碰碰吗？","tip":"Guide hand"}]');
+      }
+      if (mainTypes.includes('ideas')) {
+        instructions.push('For "ideas": 3 fun English learning activities for this scene. Short description in English then Chinese.');
+        exampleFields.push('"ideas":[{"icon":"🎯","title":"Name Game","description":"Point to each object and say its name out loud. 指着每样东西说出英文名字"}]');
+      }
+
+      const mainPrompt = [
+        "Look at this photo. A Chinese mom is with her 1-3 year old baby.",
+        "",
+        instructions.join(" "),
+        "",
+        "Return ONLY valid JSON with exactly these fields, nothing else:",
+        "{" + exampleFields.join(",") + "}"
+      ].join("\n");
+
+      promises.push(callAPI(sysMain, mainPrompt));
+    } else {
+      promises.push(Promise.resolve({}));
+    }
+
+    if (wantSong) {
+      const songPrompt = [
+        "Look at this photo of a baby (age 1-3) doing an activity.",
+        "Write a short fun nursery song about what the baby is doing.",
+        "RULES: Exactly 6 lines. Each line MAX 6 words. Simple words. Rhyming pairs preferred.",
+        "Return ONLY this exact JSON structure, nothing else:",
+        '{"song":{"title":"Fun Song Title","lines":["Line one","Line two","Line three","Line four","Line five","Line six"],"note":"怎么配合动作唱（中文）"}}'
+      ].join("\n");
+      promises.push(callAPI(sysSong, songPrompt));
+    } else {
+      promises.push(Promise.resolve({}));
+    }
+
+    const mainResult = await promises[0];
+    const songResult = await promises[1];
+    const combined = { ...mainResult, ...songResult };
+
+    renderResults(combined, typesWanted);
+    if (combined.words && combined.words.length) {
+      drawLabels(combined.words.slice(0, 5));
+    }
+
+  } catch(err) {
+    errorMsg.textContent = '⚠️ Oops! Something went wrong. Please try again. (' + err.message + ')';
+    errorMsg.style.display = 'block';
+    console.error(err);
+  } finally {
+    loading.classList.remove('show');
+    genBtn.disabled = false;
+    tryAgain.style.display = 'block';
+  }
+}
+
+function renderResults(data, types) {
+  const area = document.getElementById('results-area');
+  area.innerHTML = '';
+  area.style.display = 'block';
+
+  let delay = 0;
+
+  // Sentences first
+  if (types.includes('sentence') && data.sentences?.length) {
+    delay += 0.1;
+    const card = createCard('sentence-card', '💬', 'Say It! · 说出来！', delay);
+    data.sentences.forEach(s => {
+      const block = document.createElement('div');
+      block.className = 'sentence-block';
+      block.innerHTML = `<div class="eng">"${s.english}" <button class="speak-btn" onclick="speak('${s.english.replace(/'/g,"\\'")}')">🔊</button></div>
+        <div class="zh">${s.chinese}</div>
+        ${s.tip ? `<div class="tip">💡 ${s.tip}</div>` : ''}`;
+      card.appendChild(block);
+    });
+    area.appendChild(card);
+  }
+
+  // Words second
+  if (types.includes('words') && data.words?.length) {
+    delay += 0.1;
+    const card = createCard('words-card', '🔤', 'Key Words · 关键词', delay);
+    const grid = document.createElement('div');
+    grid.className = 'words-grid';
+    data.words.forEach(w => {
+      const item = document.createElement('div');
+      item.className = 'word-item';
+      item.onclick = () => speak(w.english);
+      item.innerHTML = `<span class="w-emoji">${w.emoji || '📝'}</span>
+        <span class="w-english">${w.english} <button class="speak-btn" onclick="event.stopPropagation();speak('${w.english.replace(/'/g,"\\'")}')">🔊</button></span>
+        <span class="w-pinyin">${w.pinyin || ''}</span>
+        <span class="w-chinese">${w.chinese || ''}</span>`;
+      grid.appendChild(item);
+    });
+    card.querySelector('.card-header').insertAdjacentElement('afterend', grid);
+    area.appendChild(card);
+  }
+
+  // Song
+  if (types.includes('song') && data.song) {
+    delay += 0.1;
+    const card = createCard('song-card', '🎵', 'Sing It! · 唱出来！', delay);
+    const block = document.createElement('div');
+    block.className = 'song-block';
+    const title = document.createElement('div');
+    title.className = 'song-title';
+    title.textContent = '🎶 ' + data.song.title;
+    block.appendChild(title);
+    const linesDiv = document.createElement('div');
+    (data.song.lines || []).forEach(line => {
+      const l = document.createElement('div');
+      l.className = 'song-line';
+      l.innerHTML = `♪ ${line} <button class="speak-btn" onclick="speak('${line.replace(/'/g,"\\'")}')">🔊</button>`;
+      linesDiv.appendChild(l);
+    });
+    block.appendChild(linesDiv);
+    if (data.song.note) {
+      const note = document.createElement('div');
+      note.className = 'song-note';
+      note.textContent = '📝 ' + data.song.note;
+      block.appendChild(note);
+    }
+    card.appendChild(block);
+    area.appendChild(card);
+  }
+
+  // Ideas
+  if (types.includes('ideas') && data.ideas?.length) {
+    delay += 0.1;
+    const card = createCard('ideas-card', '💡', 'Fun Learning Ideas · 趣味学习点子', delay);
+    data.ideas.forEach(idea => {
+      const item = document.createElement('div');
+      item.className = 'idea-item';
+      item.innerHTML = `<div class="idea-icon">${idea.icon || '🌟'}</div>
+        <div class="idea-text">
+          <div class="idea-title">${idea.title}</div>
+          <div class="idea-desc">${idea.description}</div>
+        </div>`;
+      card.appendChild(item);
+    });
+    area.appendChild(card);
+  }
+
+  // Scroll to results
+  setTimeout(() => area.scrollIntoView({ behavior: 'smooth', block: 'start' }), 100);
+}
+
+async function fetchQuickPhrases(b64) {
+  const qp = document.getElementById('quick-phrases');
+  const qpLoading = document.getElementById('qp-loading');
+  const qpBody = document.getElementById('qp-body');
+
+  qp.style.display = 'block';
+  qpLoading.style.display = 'block';
+  qpBody.innerHTML = '';
+
+  try {
+    const response = await fetch("/api/claude", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        model: "abab6.5s-chat",
+        max_tokens: 600,
+        system: `You are a JSON API. Output ONLY raw JSON. No greetings, no explanations, no markdown, no code fences. Response must start with { and end with }. Nothing before {. Nothing after }. You help a Chinese mother speak natural English to her baby. Generate warm, natural mom phrases based on the photo.`,
+        messages: [{
+          role: "user",
+          content: [
+            { type: "image", source: { type: "base64", media_type: "image/jpeg", data: b64 }},
+            { type: "text", text: `Look at this photo of my baby. Give me 3 natural things I can say right now as a mom.
+Return ONLY this JSON (no trailing commas):
+{
+  "phrases": [
+    {"english": "Can you pet the doggy gently? His fur is so fluffy!", "chinese": "你能轻轻摸摸小狗吗？它的毛好软啊！"},
+    {"english": "Look, the dog is playing with the toy! Do you want to join him?", "chinese": "看，小狗在玩玩具！你也想一起玩吗？"},
+    {"english": "Say 'dog'! Can you say 'dog', baby?", "chinese": "说'dog'！宝宝，你能说'dog'吗？"}
+  ]
+}` }
+          ]
+        }]
+      })
+    });
+
+    const data = await response.json();
+    if (data.error) throw new Error(data.error.message);
+    const raw = data.content.map(b => b.text || '').join('');
+    function extractJSON(text) {
+      let s = text.replace(/```json|```/g, '').trim();
+      const start = s.indexOf('{'), end = s.lastIndexOf('}');
+      if (start === -1 || end === -1) throw new Error('No JSON');
+      s = s.slice(start, end + 1);
+      s = s.replace(/,(\s*[}\]])/g, '$1');
+      return JSON.parse(s);
+    }
+    const parsed = extractJSON(raw);
+
+    qpLoading.style.display = 'none';
+    (parsed.phrases || []).forEach(p => {
+      const div = document.createElement('div');
+      div.className = 'qp-phrase';
+      div.onclick = () => speak(p.english);
+      div.innerHTML = `<div class="qp-phrase-text">
+        <div class="qp-eng">${p.english}</div>
+        <div class="qp-zh">${p.chinese}</div>
+      </div>
+      <button class="qp-speak" onclick="event.stopPropagation();speak('${p.english.replace(/'/g, "\'")}')">🔊</button>`;
+      qpBody.appendChild(div);
+    });
+
+    const hint = document.createElement('div');
+    hint.className = 'qp-hint';
+    hint.textContent = '👆 Tap any phrase to hear it · 点击任意句子即可朗读';
+    qpBody.appendChild(hint);
+
+  } catch(e) {
+    qpLoading.style.display = 'none';
+    qpBody.innerHTML = `<div style="color:#c05050;font-size:0.78rem;padding:10px;background:#fff5f5;border-radius:8px;word-break:break-all;">
+      ❌ Error: ${e.message}<br><br>
+      <small>Check Vercel → Functions log for details</small>
+    </div>`;
+    console.error('fetchQuickPhrases error:', e);
+  }
+}
+
+// ── Photo label fetch (runs on upload, parallel to quick phrases) ──────────
+async function fetchPhotoLabels(b64) {
+  try {
+    const response = await fetch("/api/claude", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        model: "abab6.5s-chat",
+        max_tokens: 500,
+        system: `You are a JSON API. Output ONLY raw JSON. No greetings, no explanations, no markdown, no code fences. Response must start with { and end with }. Nothing before {. Nothing after }.`,
+        messages: [{
+          role: "user",
+          content: [
+            { type: "image", source: { type: "base64", media_type: "image/jpeg", data: b64 }},
+            { type: "text", text: `Look at this photo. Pick exactly 5 specific, tangible objects DIRECTLY VISIBLE that a baby (age 1-3) would find interesting — things being touched, held, or interacted with. NOT "room", "floor", "wall", "house", "ceiling", "background".
+Return ONLY this JSON (no trailing commas):
+{"words":[
+  {"english":"doggy","chinese":"小狗","x":0.3,"y":0.5},
+  {"english":"ball","chinese":"球","x":0.6,"y":0.7}
+]}` }
+          ]
+        }]
+      })
+    });
+    const data = await response.json();
+    if (data.error) return;
+    const raw = data.content.map(b => b.text || '').join('');
+    let s = raw.replace(/\`\`\`json|\`\`\`/g, '').trim();
+    const st = s.indexOf('{'), en = s.lastIndexOf('}');
+    if (st === -1 || en === -1) return;
+    s = s.slice(st, en + 1).replace(/,(\s*[}\]])/g, '$1');
+    const parsed = JSON.parse(s);
+    if (parsed.words && parsed.words.length) drawLabels(parsed.words.slice(0, 5));
+  } catch(e) { console.error('Label fetch failed', e); }
+}
+
+// ── Song melody engine (Web Audio API only — no speech synth) ───────────────
+let _songPlaying = false;
+let _songStop = null;
+let _songActx = null;
+
+// Nursery-style pentatonic scale in C major (Hz)
+// C  D  E  G  A  C5  D5  E5  G5  A5
+const SCALE = [261.63, 293.66, 329.63, 392.00, 440.00, 523.25, 587.33, 659.25, 783.99, 880.00];
+
+// Four nursery melody patterns (indices into SCALE)
+const PATTERNS = [
+  [0,1,2,3,2,1,0,1, 2,3,4,3,2,1,0,0],   // Twinkle-style ascending
+  [2,3,4,3,2,1,0,1, 3,4,5,4,3,2,1,0],   // London Bridge style
+  [0,2,1,3,2,4,3,2, 1,0,2,3,4,3,2,0],   // Skip pattern
+  [4,3,2,1,0,1,2,3, 4,5,4,3,2,1,0,0],   // Descending lullaby
+];
+
+// Rhythmic durations (seconds per syllable)
+const RHYTHMS = [
+  [0.35,0.35,0.35,0.35, 0.5,0.5,0.35,0.35, 0.5,0.5],   // even march
+  [0.5,0.25,0.25,0.5,  0.5,0.25,0.25,0.5,  0.5,0.5],    // dotted nursery
+  [0.4,0.4,0.4,0.4,    0.3,0.3,0.3,0.3,    0.5,0.5],    // varied
+];
+
+function syllableCount(word) {
+  word = word.toLowerCase().replace(/[^a-z]/g,'');
+  if (!word) return 1;
+  const m = word.match(/[aeiouy]+/g);
+  let n = m ? m.length : 1;
+  if (word.endsWith('e') && n > 1) n--;
+  return Math.max(1, n);
+}
+
+function createSingingVoice(actx, freq, startTime, duration, vowel) {
+  // Additive synthesis: fundamental + harmonics = human-like vowel
+  const harmonics = [
+    {mult:1,   gain:0.5},
+    {mult:2,   gain:0.25},
+    {mult:3,   gain:0.15},
+    {mult:4,   gain:0.08},
+    {mult:5,   gain:0.05},
+    {mult:6,   gain:0.03},
+  ];
+  // Formant boost — different vowels have different resonances
+  const formantBoost = {'a':2,'e':3,'i':4,'o':2,'u':1}[vowel] || 2;
+
+  const masterGain = actx.createGain();
+  const filter = actx.createBiquadFilter();
+  filter.type = 'bandpass';
+  filter.frequency.value = freq * formantBoost;
+  filter.Q.value = 8;
+  masterGain.connect(filter);
+  filter.connect(actx.destination);
+
+  // Also connect direct for body
+  const directGain = actx.createGain();
+  directGain.gain.value = 0.4;
+  masterGain.connect(directGain);
+  directGain.connect(actx.destination);
+
+  harmonics.forEach(({mult, gain}) => {
+    const osc = actx.createOscillator();
+    const g = actx.createGain();
+    osc.type = 'sine';
+    // Slight vibrato
+    const vib = actx.createOscillator();
+    const vibGain = actx.createGain();
+    vib.frequency.value = 5.5;
+    vibGain.gain.value = freq * 0.008;
+    vib.connect(vibGain);
+    vibGain.connect(osc.frequency);
+    vib.start(startTime);
+    vib.stop(startTime + duration + 0.1);
+
+    osc.frequency.setValueAtTime(freq * mult, startTime);
+    g.gain.setValueAtTime(0, startTime);
+    g.gain.linearRampToValueAtTime(gain * 0.3, startTime + 0.04);
+    g.gain.setValueAtTime(gain * 0.3, startTime + duration - 0.08);
+    g.gain.exponentialRampToValueAtTime(0.001, startTime + duration);
+
+    osc.connect(g);
+    g.connect(masterGain);
+    osc.start(startTime);
+    osc.stop(startTime + duration + 0.05);
+  });
+
+  // Master envelope
+  masterGain.gain.setValueAtTime(0, startTime);
+  masterGain.gain.linearRampToValueAtTime(1, startTime + 0.05);
+  masterGain.gain.setValueAtTime(1, startTime + duration - 0.1);
+  masterGain.gain.linearRampToValueAtTime(0, startTime + duration);
+}
+
+function playBackingTrack(actx, totalDuration, patternIdx) {
+  // Simple oom-pah bass + chord backing
+  const bassNotes = [SCALE[0]*0.5, SCALE[0]*0.5, SCALE[4]*0.5, SCALE[4]*0.5];
+  const chordNotes = [[SCALE[0],SCALE[2],SCALE[4]], [SCALE[1],SCALE[3],SCALE[5]]];
+  const beatDur = 0.5;
+  const beats = Math.ceil(totalDuration / beatDur);
+  let t = actx.currentTime + 0.02;
+
+  for (let b = 0; b < beats; b++) {
+    // Bass note on beat 1 and 3
+    if (b % 2 === 0) {
+      const osc = actx.createOscillator();
+      const g = actx.createGain();
+      osc.type = 'sine';
+      osc.frequency.value = bassNotes[b % bassNotes.length];
+      g.gain.setValueAtTime(0.15, t + b*beatDur);
+      g.gain.exponentialRampToValueAtTime(0.001, t + b*beatDur + beatDur*0.8);
+      osc.connect(g); g.connect(actx.destination);
+      osc.start(t + b*beatDur); osc.stop(t + b*beatDur + beatDur);
+    }
+    // Soft chord stab on beat 2 and 4
+    if (b % 2 === 1) {
+      const chord = chordNotes[Math.floor(b/2) % chordNotes.length];
+      chord.forEach(freq => {
+        const osc = actx.createOscillator();
+        const g = actx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.value = freq;
+        g.gain.setValueAtTime(0.04, t + b*beatDur);
+        g.gain.exponentialRampToValueAtTime(0.001, t + b*beatDur + beatDur*0.6);
+        osc.connect(g); g.connect(actx.destination);
+        osc.start(t + b*beatDur); osc.stop(t + b*beatDur + beatDur);
+      });
+    }
+  }
+}
+
+async function playSong(lines, songId) {
+  const btn = document.getElementById(songId + '_btn');
+
+  if (_songPlaying) {
+    _songStop && _songStop();
+    return;
+  }
+  if (!lines || !lines.length) return;
+
+  _songPlaying = true;
+  if (btn) { btn.innerHTML = '⏹ Stop'; btn.classList.add('playing'); }
+
+  let stopped = false;
+  let actx = null;
+
+  _songStop = () => {
+    stopped = true;
+    _songPlaying = false;
+    if (actx) { try { actx.close(); } catch(e){} }
+    if (btn) { btn.innerHTML = '▶ Sing!'; btn.classList.remove('playing'); }
+    lines.forEach((_, i) => {
+      const el = document.getElementById(songId + '_line_' + i);
+      if (el) el.classList.remove('active');
+    });
+  };
+
+  try {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    actx = new AudioCtx();
+    if (actx.state === 'suspended') await actx.resume();
+
+    const patternIdx = Math.floor(Math.random() * PATTERNS.length);
+    const pattern = PATTERNS[patternIdx];
+    const rhythm = RHYTHMS[Math.floor(Math.random() * RHYTHMS.length)];
+
+    // Pre-schedule ALL audio upfront so it plays perfectly
+    // First pass: calculate timing for each line/syllable
+    let scheduleTime = actx.currentTime + 0.3; // small start delay
+    const lineSchedule = []; // {startTime, endTime, syllables:[{time,freq,dur,char}]}
+
+    // Musical intro: ascending arpeggio
+    [0,2,4,5].forEach((si, i) => {
+      const freq = SCALE[si];
+      createSingingVoice(actx, freq, scheduleTime + i*0.18, 0.22, 'a');
+    });
+    scheduleTime += 0.18*4 + 0.3;
+
+    lines.forEach((line, lineIdx) => {
+      const words = line.replace(/[^a-zA-Z '\-]/g,'').split(' ').filter(w=>w.length>0);
+      const lineSyls = [];
+      let lineStart = scheduleTime;
+
+      words.forEach((word, wi) => {
+        const syls = syllableCount(word);
+        const vowelMatch = word.toLowerCase().match(/[aeiouy]/);
+        const vowel = vowelMatch ? vowelMatch[0] : 'a';
+
+        for (let s = 0; s < syls; s++) {
+          const noteIdx = (lineIdx * 4 + lineSyls.length) % pattern.length;
+          const freq = SCALE[Math.min(pattern[noteIdx], SCALE.length - 1)];
+          const dur = rhythm[lineSyls.length % rhythm.length];
+
+          createSingingVoice(actx, freq, scheduleTime, dur * 0.92, vowel);
+          lineSyls.push({ time: scheduleTime, freq, dur });
+          scheduleTime += dur;
+        }
+        // Small gap between words
+        scheduleTime += 0.06;
+      });
+
+      // Gap between lines
+      scheduleTime += 0.25;
+      lineSchedule.push({ startTime: lineStart, endTime: scheduleTime, syls: lineSyls });
+    });
+
+    // Play backing track for full duration
+    playBackingTrack(actx, scheduleTime - actx.currentTime, patternIdx);
+
+    // Now animate lyrics in sync using setTimeout
+    const audioStart = actx.currentTime;
+    lineSchedule.forEach((ls, lineIdx) => {
+      const delay = (ls.startTime - audioStart) * 1000;
+      const endDelay = (ls.endTime - audioStart) * 1000;
+      setTimeout(() => {
+        if (stopped) return;
+        lines.forEach((_, j) => {
+          const el = document.getElementById(songId + '_line_' + j);
+          if (el) el.classList.toggle('active', j === lineIdx);
+        });
+      }, Math.max(0, delay));
+      setTimeout(() => {
+        if (stopped) return;
+        if (lineIdx === lines.length - 1) {
+          // Last line finished
+          lines.forEach((_, j) => {
+            const el = document.getElementById(songId + '_line_' + j);
+            if (el) el.classList.remove('active');
+          });
+          setTimeout(() => { if (!stopped) _songStop && _songStop(); }, 400);
+        }
+      }, Math.max(0, endDelay));
+    });
+
+  } catch(e) {
+    console.error('Song error:', e);
+    if (btn) { btn.innerHTML = '▶ Sing!'; btn.classList.remove('playing'); }
+    _songPlaying = false;
+  }
+}
+
+let _labelWords = [];
+let _labelObserver = null;
+
+function drawLabels(words) {
+  _labelWords = words;
+  const img = document.getElementById('preview-img');
+  const canvas = document.getElementById('label-canvas');
+  if (!canvas || !img) return;
+
+  // Disconnect any previous observer
+  if (_labelObserver) { _labelObserver.disconnect(); _labelObserver = null; }
+
+  function render() {
+    const W = img.offsetWidth;
+    const H = img.offsetHeight;
+    if (!W || !H) { requestAnimationFrame(render); return; }
+
+    canvas.width = W;
+    canvas.height = H;
+    const ctx = canvas.getContext('2d');
+    ctx.clearRect(0, 0, W, H);
+
+    const colors = ['#FF9A76','#7EC8E3','#73C67A','#FFD166','#C9B8F5'];
+
+    _labelWords.forEach((w, i) => {
+      const x = (w.x != null ? w.x : 0.2 + i * 0.15) * W;
+      const y = (w.y != null ? w.y : 0.2 + i * 0.15) * H;
+      const label = w.english || '';
+      const chinese = w.chinese || '';
+      const color = colors[i % colors.length];
+
+      // Dot
+      ctx.beginPath();
+      ctx.arc(x, y, 7, 0, Math.PI * 2);
+      ctx.fillStyle = color;
+      ctx.fill();
+      ctx.strokeStyle = 'white';
+      ctx.lineWidth = 2.5;
+      ctx.stroke();
+
+      // Pulse ring
+      ctx.beginPath();
+      ctx.arc(x, y, 13, 0, Math.PI * 2);
+      ctx.strokeStyle = color;
+      ctx.globalAlpha = 0.4;
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      ctx.globalAlpha = 1;
+
+      // Measure text for pill size
+      const padX = 10;
+      const pillH = 36;
+      ctx.font = 'bold 13px Nunito, sans-serif';
+      const textW = ctx.measureText(label).width;
+      ctx.font = '11px Nunito, sans-serif';
+      const chineseW = ctx.measureText(chinese).width;
+      const pillW = Math.max(textW, chineseW) + padX * 2;
+
+      // Position pill: right of dot, flip left if off-screen
+      let px = x + 18;
+      let py = y - pillH / 2;
+      if (px + pillW > W - 4) px = x - pillW - 18;
+      if (py < 4) py = 4;
+      if (py + pillH > H - 4) py = H - pillH - 4;
+
+      // Connecting line
+      const lineTargetX = px < x ? px + pillW : px;
+      ctx.beginPath();
+      ctx.moveTo(x, y);
+      ctx.lineTo(lineTargetX, py + pillH / 2);
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 1.5;
+      ctx.globalAlpha = 0.65;
+      ctx.stroke();
+      ctx.globalAlpha = 1;
+
+      // Pill background with shadow
+      ctx.save();
+      ctx.shadowColor = 'rgba(0,0,0,0.18)';
+      ctx.shadowBlur = 6;
+      ctx.shadowOffsetY = 2;
+      const r = pillH / 2;
+      ctx.beginPath();
+      ctx.moveTo(px + r, py);
+      ctx.lineTo(px + pillW - r, py);
+      ctx.arcTo(px + pillW, py, px + pillW, py + r, r);
+      ctx.lineTo(px + pillW, py + pillH - r);
+      ctx.arcTo(px + pillW, py + pillH, px + pillW - r, py + pillH, r);
+      ctx.lineTo(px + r, py + pillH);
+      ctx.arcTo(px, py + pillH, px, py + pillH - r, r);
+      ctx.lineTo(px, py + r);
+      ctx.arcTo(px, py, px + r, py, r);
+      ctx.closePath();
+      ctx.fillStyle = color;
+      ctx.fill();
+      ctx.restore();
+
+      // English text
+      ctx.fillStyle = 'white';
+      ctx.font = 'bold 13px Nunito, sans-serif';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(label, px + padX, py + pillH / 2 - 7);
+
+      // Chinese text
+      ctx.font = '11px Nunito, sans-serif';
+      ctx.globalAlpha = 0.92;
+      ctx.fillText(chinese, px + padX, py + pillH / 2 + 8);
+      ctx.globalAlpha = 1;
+    });
+  }
+
+  function tryRender() {
+    if (img.complete && img.naturalWidth) {
+      // Wait a frame for layout to settle
+      requestAnimationFrame(() => requestAnimationFrame(render));
+    } else {
+      img.onload = () => requestAnimationFrame(() => requestAnimationFrame(render));
+    }
+  }
+
+  tryRender();
+
+  // Re-render on resize (e.g. orientation change)
+  if (window.ResizeObserver) {
+    _labelObserver = new ResizeObserver(() => {
+      if (_labelWords.length) requestAnimationFrame(render);
+    });
+    _labelObserver.observe(img);
+  }
+}
+
+function createCard(className, icon, title, delay) {
+  const card = document.createElement('div');
+  card.className = `result-card ${className}`;
+  card.style.animationDelay = delay + 's';
+  const label = document.createElement('div');
+  label.className = 'card-label';
+  label.textContent = title;
+  card.appendChild(label);
+  return card;
+}
+
+</script>
+</body>
+</html>
